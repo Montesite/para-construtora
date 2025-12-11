@@ -1,0 +1,5 @@
+# Robots.txt para PARA CONSTRUTORA
+User-agent: *
+Allow: /
+
+Sitemap: https://paraconstrutora.com.br/sitemap.xml
