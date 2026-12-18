@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paraconstrutora.com.br/sitemap.xml
+Sitemap: https://paraconstrucoes.com.br/sitemap.xml
