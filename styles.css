@@ -4,9 +4,12 @@
     --primary-light: #3A6EA5;
     --primary-dark: #0D1F33;
     --accent-color: #C41E3A;
+    /* Red */
     --accent-light: #E63950;
+    --secondary-color: #C41E3A;
+    /* Mapped to Red for compatibility if needed */
     --white: #FFFFFF;
-    --gray-light: #F5F7FA;
+    --gray-light: #F9F7F5;
     --gray-medium: #E0E5EB;
     --gray-dark: #333333;
     --text-color: #444444;
@@ -66,11 +69,11 @@ img {
     font-size: 0.9rem;
     position: relative;
     z-index: 1001;
+    border-bottom: 2px solid var(--accent-color);
 }
 
 .top-bar i {
     color: var(--accent-color);
-    /* Red accent for the water drop */
     margin-right: 8px;
 }
 
@@ -95,7 +98,8 @@ img {
 
 /* Adjust header top when top-bar is present - only if visible */
 body:not(.scrolled-body) .header.header-visible {
-    top: 36px;
+    top: 38px;
+    /* Adjusted for top-bar border */
 }
 
 .header .container {
@@ -128,13 +132,10 @@ h1 {
 }
 
 .text-highlight {
-    background-image: url('images/bandeira-do-para.jpg');
-    background-size: cover;
-    background-position: center;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--accent-color);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 
@@ -224,7 +225,7 @@ h1 {
 .floating-card .card-icon {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -392,13 +393,13 @@ h1 {
 }
 
 .logo img {
-    height: 60px;
+    height: 90px;
     width: auto;
     transition: var(--transition);
 }
 
 .header.scrolled .logo img {
-    height: 50px;
+    height: 70px;
 }
 
 .nav-list {
@@ -492,11 +493,11 @@ h1 {
 .hero {
     min-height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     position: relative;
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-    padding-top: 90px;
+    padding-top: 20px;
     overflow: hidden;
 }
 
@@ -517,7 +518,8 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.3;
+    opacity: 0.25;
+    /* Slightly darker for better text contrast */
 }
 
 .hero-nav {
@@ -574,17 +576,20 @@ h1 {
     transition: var(--transition);
     cursor: pointer;
     border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .btn-primary {
-    background: var(--accent-color);
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
     color: var(--white);
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
 }
 
 .btn-primary:hover {
-    background: var(--accent-light);
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-color));
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+    box-shadow: 0 10px 30px rgba(196, 30, 58, 0.5);
 }
 
 .btn-secondary {
@@ -1031,6 +1036,71 @@ section {
     }
 }
 
+/* ===== CLIENTES ===== */
+.clientes {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 100px 0;
+}
+
+.clientes .section-header {
+    margin-bottom: 50px;
+}
+
+.clientes .section-header h2 {
+    color: var(--white);
+}
+
+.clientes .section-line {
+    background: linear-gradient(90deg, var(--accent-light), var(--accent-color));
+}
+
+.clientes .section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+}
+
+.clientes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+.cliente-card {
+    width: 200px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow for depth */
+}
+
+.cliente-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cliente-card img {
+    max-width: 160px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.cliente-card:hover img {
+    transform: scale(1.05);
+}
+
 /* ===== GALERIA ===== */
 .galeria {
     background: var(--white);
@@ -1413,11 +1483,11 @@ section {
 
 @media (max-width: 480px) {
     .logo img {
-        height: 50px;
+        height: 70px;
     }
 
     .header.scrolled .logo img {
-        height: 45px;
+        height: 55px;
     }
 
     .galeria-grid {
